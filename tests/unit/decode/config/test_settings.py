@@ -780,7 +780,7 @@ def test_context_window_is_derived_from_the_modal_qwen_model(monkeypatch):
     assert s.context_window_is_assumed is False
 
 
-@pytest.mark.parametrize("model", ["MiniMax-M3.1-Flash", "MiniMax-M3"])
+@pytest.mark.parametrize("model", ["MiniMax-M3.1-Flash", "MiniMax-M3", "MiniMax-M4"])
 def test_context_window_is_derived_from_each_minimax_model(monkeypatch, model):
     _clear_model_env(monkeypatch)
     monkeypatch.setenv("LLM_PROVIDER", "minimax")

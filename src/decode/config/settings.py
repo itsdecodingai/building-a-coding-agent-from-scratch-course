@@ -54,6 +54,8 @@ _SCRUBBED_SECRET_FIELDS = (
 # Anything absent falls back to :data:`UNKNOWN_MODEL_CONTEXT_WINDOW` with a startup warning; add a
 # row here (with its source) rather than widening a pattern on a hunch.
 MODEL_CONTEXT_WINDOWS: tuple[tuple[str, int], ...] = (
+    # MiniMax publishes a 1M window for M4: https://platform.minimax.io/docs/guides/models-intro
+    ("minimax-m4", 1_000_000),
     ("minimax-m3.1-flash", 1_000_000),
     ("minimax-m3", 1_000_000),
     ("qwen3.6-35b-a3b", 262_144),
